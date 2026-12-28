@@ -29,7 +29,7 @@ GPIO Count
 Logic Voltage
 	3.3V strictly	3.3V strictly
 
-1. ESP32 vs ESP32-S3 Hardware ComparisonE-Tablolar'a aktar
+1. ESP32 vs ESP32-S3 Hardware Comparison
 [!CAUTION]
 3.3V Logic Level Only: Every GPIO pin on both the ESP32 and ESP32-S3 operates strictly at 3.3V. The pins are NOT 5V tolerant—applying 5V directly to any GPIO pin will permanently destroy the chip.
 
