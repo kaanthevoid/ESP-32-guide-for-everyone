@@ -159,4 +159,4 @@ Category	Classic ESP32 (WROOM-32)	ESP32-S3 (WROOM-1 / N16R8)
 ❌ Never Use (Flash/PSRAM)
 	GPIO 6, 7, 8, 9, 10, 11	GPIO 26–32 (+ GPIO 35–37 on Octal PSRAM boards)
 
-7. Master Pin Selection Cheat SheetE-Tablolar'a aktar
+7. Master Pin Selection Cheat
