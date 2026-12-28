@@ -1,6 +1,6 @@
 📘 ESP32 and ESP32-S3 Development Guide
 
-This document is prepared to introduce the core technical specifications, hardware capabilities, and development ecosystems of the ESP32 and ESP32-S3 microcontroller families developed by Espressif Systems.
+This document is prepared to introduce the core technical specifications, hardware capabilities, pin usage guidelines, and development ecosystems of the ESP32 and ESP32-S3 microcontroller families developed by Espressif Systems.
 
 🔹 What is ESP32?
 
@@ -40,6 +40,24 @@ ESP32-S3 is a next-generation microcontroller engineered to support high-speed d
 • Graphical user interface (GUI) touchscreens and Human-Machine Interface (HMI) systems
 • USB HID (keyboard, game controller, steering wheel set, etc.) device emulations
 • Advanced embedded systems requiring high memory and multiple pins
+
+📌 Pin Usage Guidelines (Safe vs. Restricted Pins)
+
+Selecting the right GPIO pins is essential to prevent boot failures, unexpected resets, or hardware malfunctions.
+
+🟢 ESP32 Pin Guidelines
+
+• Safe General-Purpose Pins: GPIO 4, GPIO 13, GPIO 14, GPIO 16, GPIO 17, GPIO 18, GPIO 19, GPIO 21 (Default I2C SDA), GPIO 22 (Default I2C SCL), GPIO 23, GPIO 25, GPIO 26, GPIO 27, GPIO 32, and GPIO 33 are generally safe for sensors, relays, and LEDs.
+• Input-Only Pins (No Output/Pull-up): GPIO 34, GPIO 35, GPIO 36 (VP), and GPIO 39 (VN) can only be used as digital or analog inputs. They do not support output signals or internal pull-up/pull-down resistors.
+• Strapping Pins (Use with Caution): GPIO 0, GPIO 2, GPIO 5, GPIO 12, and GPIO 15 determine the boot mode during startup. Pulling GPIO 12 HIGH or GPIO 2 HIGH at boot can prevent the board from starting properly.
+• Pins to Avoid (Connected to Internal Flash): GPIO 6 through GPIO 11 are connected to the integrated SPI Flash memory. Connecting external components to these pins will crash the microcontroller.
+
+🟢 ESP32-S3 Pin Guidelines
+
+• Safe General-Purpose Pins: GPIO 1, GPIO 2, GPIO 4 through GPIO 18, GPIO 21, and GPIO 38 through GPIO 42 are well-suited for general digital, PWM, I2C, and SPI tasks.
+• Native USB Pins (Keep Free for USB): GPIO 19 (USB D-) and GPIO 20 (USB D+) handle native USB communication. Avoid using them for external peripherals if you rely on USB programming or Serial Monitor debugging.
+• Strapping Pins (Use with Caution): GPIO 0, GPIO 3, GPIO 45, and GPIO 46 control boot and voltage configurations. Avoid forcing their logic states during power-up.
+• Pins to Avoid (Flash & Octal PSRAM): GPIO 26 through GPIO 32 are reserved for internal SPI Flash. Additionally, on boards equipped with Octal PSRAM (such as N16R8 models), GPIO 33 through GPIO 37 are occupied by PSRAM and must not be used.
 
 🛠️ Development Environments and Software Support
 
