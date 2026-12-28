@@ -1,6 +1,9 @@
 📘 ESP32 and ESP32-S3 Development Guide
 
-This document is prepared to introduce the core technical specifications, hardware capabilities, pin usage guidelines, and development ecosystems of the ESP32 and ESP32-S3 microcontroller families developed by Espressif Systems.
+
+
+
+This document is prepared to introduce the core technical specifications, hardware capabilities, pin usage guidelines, and setup steps for the ESP32 and ESP32-S3 microcontroller families developed by Espressif Systems.
 
 🔹 What is ESP32?
 
@@ -41,7 +44,41 @@ ESP32-S3 is a next-generation microcontroller engineered to support high-speed d
 • USB HID (keyboard, game controller, steering wheel set, etc.) device emulations
 • Advanced embedded systems requiring high memory and multiple pins
 
-📌 Pin Usage Guidelines (Safe vs. Restricted Pins)
+🎯 Recommended Pins by Component (Which Pins Should I Use?)
+
+Use the lists below to pick the most reliable pins for common components without causing boot or Wi-Fi conflicts:
+
+💡 LEDs, Relays & PWM (Dimming)
+
+• ESP32: GPIO 16, GPIO 17, GPIO 18, GPIO 19, GPIO 23, GPIO 25, GPIO 26, GPIO 27
+• ESP32-S3: GPIO 4, GPIO 5, GPIO 6, GPIO 7, GPIO 15, GPIO 16, GPIO 17, GPIO 18
+• Note: Safe output pins with full PWM support.
+
+🔘 Buttons & Digital Sensors
+
+• ESP32: GPIO 4, GPIO 13, GPIO 14, GPIO 27, GPIO 32, GPIO 33
+• ESP32-S3: GPIO 1, GPIO 2, GPIO 8, GPIO 9, GPIO 10, GPIO 14
+• Note: Support internal INPUT_PULLUP resistors.
+
+📈 Analog Sensors (ADC)
+
+• ESP32: GPIO 32, GPIO 33, GPIO 34, GPIO 35, GPIO 36, GPIO 39
+• ESP32-S3: GPIO 1 through GPIO 10
+• Note: ADC1 pins work reliably even when Wi-Fi is active (avoid ADC2 pins while using Wi-Fi).
+
+🖥️ I2C Devices (OLED Displays, Sensors)
+
+• ESP32: GPIO 21 (SDA), GPIO 22 (SCL)
+• ESP32-S3: GPIO 8 (SDA), GPIO 9 (SCL)
+• Note: Default hardware I2C pins (can also be remapped in code).
+
+⚡ SPI Devices (TFT Displays, SD Cards)
+
+• ESP32: GPIO 23 (MOSI), GPIO 19 (MISO), GPIO 18 (SCK), GPIO 5 (CS)
+• ESP32-S3: GPIO 11 (MOSI), GPIO 13 (MISO), GPIO 12 (SCK), GPIO 10 (CS)
+• Note: High-speed hardware SPI bus pins.
+
+📌 Detailed Pin Usage Guidelines (Safe vs. Restricted Pins)
 
 Selecting the right GPIO pins is essential to prevent boot failures, unexpected resets, or hardware malfunctions.
 
@@ -59,14 +96,39 @@ Selecting the right GPIO pins is essential to prevent boot failures, unexpected 
 • Strapping Pins (Use with Caution): GPIO 0, GPIO 3, GPIO 45, and GPIO 46 control boot and voltage configurations. Avoid forcing their logic states during power-up.
 • Pins to Avoid (Flash & Octal PSRAM): GPIO 26 through GPIO 32 are reserved for internal SPI Flash. Additionally, on boards equipped with Octal PSRAM (such as N16R8 models), GPIO 33 through GPIO 37 are occupied by PSRAM and must not be used.
 
-🛠️ Development Environments and Software Support
+🚀 Getting Started & Installation
 
-Both microcontroller families can be programmed with full compatibility across widely used software development tools and libraries:
-• ESP-IDF (Espressif IoT Development Framework): The official C/C++-based development framework provided by the manufacturer.
-• Arduino IDE & PlatformIO: Popular development platforms offering rapid prototyping and extensive library support.
-• MicroPython & CircuitPython: Interpreter environments enabling embedded system development using the Python language.
+
+Option 1: Arduino IDE Setup
+
+1. Install Arduino IDE: Download and install the latest version of Arduino IDE 2.x from the official Arduino website.
+2. Add Board Manager URL:
+	• Open File > Preferences (Arduino IDE > Settings on macOS).
+	• Paste the following link into the Additional Boards Manager URLs field:text
+https://espressif.github.io/arduino-esp32/package_esp32_index.json
+Kodu dikkatli kullanın.
+3. Install the ESP32 Core:
+	• Open Tools > Board > Boards Manager.
+	• Search for esp32 by Espressif Systems and click Install.
+4. Select Your Board & Port:
+	• Go to Tools > Board and select ESP32 Dev Module (or ESP32S3 Dev Module for S3 boards).
+	• Connect your board via USB and select the corresponding COM / tty port under Tools > Port.
+
+Option 2: PlatformIO (VS Code) Setup
+
+1. Install Visual Studio Code and add the PlatformIO IDE extension from the Extensions Marketplace.
+2. Click New Project on the PlatformIO Home screen.
+3. Choose your board (e.g., Espressif ESP32 Dev Module or Espressif ESP32-S3-DevKitC-1) and select Arduino or Espressif IoT Development Framework (ESP-IDF) as the framework.
+4. Use the following standard platformio.ini configuration:ini
+[env:esp32dev]
+platform = espressif32
+board = esp32dev
+framework = arduino
+monitor_speed = 115200
+Kodu dikkatli kullanın.
 
 ⚠️ Hardware Usage Notes
 
 • Power Supply: Even when powered via the USB port or the 5V / VIN pin on development boards, the GPIO pins of the microcontrollers operate at a 3.3V logic level.
 • Pin Safety: Applying 5V voltage directly to signal pins can cause permanent damage to the hardware; therefore, using a Logic Level Shifter is recommended when interfacing with 5V peripherals.
+• Upload Mode: If code uploading fails to connect automatically, hold down the BOOT button while pressing and releasing EN (Reset), then release BOOT once uploading begins.
