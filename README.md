@@ -1,32 +1,3 @@
-🧠 Internal SoC Architecture Diagram
-
-FLOWCHART
-flowchart TB
-    subgraph SOC["ESP32 / ESP32-S3 System-on-Chip (3.3V Logic)"]
-        direction TB
-        subgraph CORES["Dual-Core 32-Bit Processor (Up to 240 MHz)"]
-            C0["Core 0 (PRO_CPU)<br/>Wi-Fi & Bluetooth Stacks"]
-            C1["Core 1 (APP_CPU)<br/>User App & AI Vector SIMD (S3)"]
-            ULP["ULP Co-Processor<br/>Deep Sleep Sensor Monitor"]
-        end
-
-        subgraph MEM["Memory Subsystem"]
-            ROM["Internal ROM<br/>Bootloader"]
-            SRAM["Internal SRAM<br/>520 KB / 512 KB"]
-            FLASH["External SPI Flash & Octal PSRAM<br/>(GPIO 6-11 on ESP32 | GPIO 26-37 on S3)"]
-        end
-
-        subgraph PERIPH["Hardware Peripherals"]
-            ADC["12-Bit SAR ADC<br/>ADC1 (Wi-Fi Safe) & ADC2"]
-            COMM["GPIO Matrix Buses<br/>I2C / SPI / UART / I2S / PWM"]
-            USB["Native USB OTG (S3 Only)<br/>GPIO 19 (D-) & GPIO 20 (D+)"]
-        end
-    end
-
-    PWR["5V USB / VIN Input"] --> REG["3.3V Voltage Regulator (AMS1117 / LDO)"]
-    REG --> SOC
-Kodu dikkatli kullanın.
-
 📋 Guide Overview
 
 1. ESP32 vs ESP32-S3 Hardware Comparison
@@ -175,8 +146,17 @@ ESP32-S3 Default Buses
 
 7. Master Pin Selection Cheat Sheet
 
-text
-=== CLASSIC ESP32 (WROOM-32) ===
-✅ SAFE ALL-PURPOSE (IN/OUT) : GPIO 16, 17, 18, 19, 21, 22, 23, 25, 26, 27, 32, 33
-📥 INPUT ONLY (NO PULL-UP)   : GPIO 34, 35, 36, 39  (Requires external 10kΩ resistor)
-Kodu dikkatli kullanın.
+
+Category	Classic ESP32 (WROOM-32)	ESP32-S3 (WROOM-1 / N16R8)
+✅ Safe All-Purpose (In/Out)
+	GPIO 16, 17, 18, 19, 21, 22, 23, 25, 26, 27, 32, 33	GPIO 1, 2, 4–18, 21, 38–42, 47
+📥 Input-Only (No Pull-Up)
+	GPIO 34, 35, 36, 39 (Add external 10kΩ resistor)	None (all GPIOs support output)
+📡 Analog + Wi-Fi (ADC1)
+	GPIO 32, 33, 34, 35, 36, 39	GPIO 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+⚠️ Use With Caution
+	GPIO 0, 1, 2, 3, 5, 12, 13, 14, 15 (Boot / Serial)	GPIO 0, 3, 19, 20, 43, 44, 45, 46, 48 (USB / Boot / RGB)
+❌ Never Use (Flash/PSRAM)
+	GPIO 6, 7, 8, 9, 10, 11	GPIO 26–32 (+ GPIO 35–37 on Octal PSRAM boards)
+
+7. Master Pin Selection Cheat SheetE-Tablolar'a aktar
