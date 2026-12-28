@@ -1,7 +1,7 @@
 # ESP-32-guide-for-everyone
 • Complete ESP32 hardware &amp; pinout reference covering internal architecture, voltage regulation, communication protocols (I2C, SPI, UART), and safe GPIO selection rules.
 
-![ESP32 Pinout Diagram](./Esp32-diagram)
+![ESP32 Pinout Diagram](./diagram.svg)
 
 
 📋 Guide Overview
