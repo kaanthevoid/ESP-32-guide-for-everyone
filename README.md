@@ -1,52 +1,81 @@
-# ESP-32-guide-for-everyone
-• Complete ESP32 hardware &amp; pinout reference covering internal architecture, voltage regulation, communication protocols (I2C, SPI, UART), and safe GPIO selection rules.
+🧠 Internal SoC Architecture Diagram
 
-![ESP32 Pinout Diagram](./<svg class="dark " xmlns="http://www.w3.org/2000/svg" viewBox="0 0 939 513" width="939" height="513" id="m424792__root" data-diagram-type="ascii"><style>.mercat text{font-family:'Google Sans',Roboto,Arial,sans-serif;fill:var(--m-text);dominant-baseline:central}.mercat .m-node .m-shape{fill:var(--m-node-fill);stroke:var(--m-node-stroke);stroke-width:1.5px}.mercat .m-edge .m-path{fill:none;stroke:var(--m-line);stroke-width:1.5px}.mercat .m-group .m-shape{fill:var(--m-group-fill);stroke:var(--m-group-stroke);stroke-width:1px}.mercat .m-group .m-label{fill:var(--m-group-text)}.mercat .m-note .m-shape{fill:var(--m-note-fill);stroke:var(--m-note-stroke);stroke-width:1px}.mercat .m-note .m-label{fill:var(--m-note-text)}.mercat .t-heading{font-size:14px;font-weight:600}.mercat .t-label{font-size:13px;font-weight:500}#m424792__root{--m-bg:#ffffff;--m-text:#1f1f1f;--m-line:#80868b;--m-node-fill:#f8f9fa;--m-node-stroke:#747775;--m-group-fill:#f8f9fa;--m-group-stroke:#747775;--m-group-text:#1f1f1f;--m-note-fill:#fef9e7;--m-note-stroke:#f39c12;--m-note-text:#1f1f1f}#m424792__root.dark{--m-bg:#1f1f1f;--m-text:#e3e3e3;--m-line:#ababab;--m-node-fill:#2d2e30;--m-node-stroke:#8e918f;--m-group-fill:#2d2e30;--m-group-stroke:#8e918f;--m-group-text:#e3e3e3;--m-note-fill:#69550d;--m-note-stroke:#f39c12;--m-note-text:#e3e3e3}#m424792__root .outer-box{fill:var(--m-text);stroke:var(--m-node-stroke);stroke-width:1.75px;fill-opacity:0.06}#m424792__root .rect-pill{fill:var(--m-bg);stroke:var(--m-node-stroke);stroke-width:1.5px}#m424792__root .header-text{fill:var(--m-text);font-size:14px;font-weight:600;white-space:pre}#m424792__root .label-text{fill:var(--m-text);font-size:13px;font-weight:500;white-space:pre}#m424792__root .arrow-line{fill:none;stroke:var(--m-line);stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round}#m424792__root .divider-line{fill:none;stroke:var(--m-node-stroke);stroke-width:1px;stroke-opacity:0.75}#m424792__root .annotation-text{fill:var(--m-text);font-size:12px;font-weight:500;white-space:pre}#m424792__root text{font-family:Google Sans Mono, Roboto Mono, monospace}</style><g class="mercat mercat-ascii"><defs><marker id="m424792__mk-arrow" refX="9.45" refY="3.4" markerWidth="10.8" markerHeight="6.8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 0 0 L 10.8 3.4 L 0 6.8 Z" class="m-marker" fill="var(--m-line)" stroke="none"/></marker></defs><g class="m-group shape outer cluster" id="m424792__group__g0" data-role="group"><rect x="270" y="15" width="348.5" height="440" class="m-shape outer-box"/><line x1="270" y1="103" x2="618.5" y2="103" class="m-path divider-line"/><text x="440" y="48" class="m-label t-heading header-text" text-anchor="middle">ESP32-WROOM-32</text></g><g class="m-node shape inner" id="m424792__node__n1" data-role="step"><rect x="391" y="82" width="89.5" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="435.75" y="92" class="m-label t-label label-text" text-anchor="middle">ANTENNA</text></g><g class="m-node shape inner" id="m424792__node__n2" data-role="step"><rect x="336.85" y="126" width="27.8" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="350.75" y="136" class="m-label t-label label-text" text-anchor="middle">1</text></g><g class="m-node shape inner" id="m424792__node__n3" data-role="step"><rect x="524.2" y="126" width="35.6" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="542" y="136" class="m-label t-label label-text" text-anchor="middle">30</text></g><g class="m-node shape inner" id="m424792__node__n4" data-role="step"><rect x="336.85" y="148" width="27.8" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="350.75" y="158" class="m-label t-label label-text" text-anchor="middle">2</text></g><g class="m-node shape inner" id="m424792__node__n5" data-role="step"><rect x="524.2" y="148" width="35.6" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="542" y="158" class="m-label t-label label-text" text-anchor="middle">29</text></g><g class="m-node shape inner" id="m424792__node__n6" data-role="step"><rect x="336.85" y="170" width="27.8" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="350.75" y="180" class="m-label t-label label-text" text-anchor="middle">3</text></g><g class="m-node shape inner" id="m424792__node__n7" data-role="step"><rect x="524.2" y="170" width="35.6" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="542" y="180" class="m-label t-label label-text" text-anchor="middle">28</text></g><g class="m-node shape inner" id="m424792__node__n8" data-role="step"><rect x="336.85" y="192" width="27.8" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="350.75" y="202" class="m-label t-label label-text" text-anchor="middle">4</text></g><g class="m-node shape inner" id="m424792__node__n9" data-role="step"><rect x="524.2" y="192" width="35.6" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="542" y="202" class="m-label t-label label-text" text-anchor="middle">27</text></g><g class="m-node shape inner" id="m424792__node__n10" data-role="step"><rect x="336.85" y="214" width="27.8" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="350.75" y="224" class="m-label t-label label-text" text-anchor="middle">5</text></g><g class="m-node shape inner" id="m424792__node__n11" data-role="step"><rect x="524.2" y="214" width="35.6" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="542" y="224" class="m-label t-label label-text" text-anchor="middle">26</text></g><g class="m-node shape inner" id="m424792__node__n12" data-role="step"><rect x="336.85" y="236" width="27.8" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="350.75" y="246" class="m-label t-label label-text" text-anchor="middle">6</text></g><g class="m-node shape inner" id="m424792__node__n13" data-role="step"><rect x="524.2" y="236" width="35.6" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="542" y="246" class="m-label t-label label-text" text-anchor="middle">25</text></g><g class="m-node shape inner" id="m424792__node__n14" data-role="step"><rect x="336.85" y="258" width="27.8" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="350.75" y="268" class="m-label t-label label-text" text-anchor="middle">7</text></g><g class="m-node shape inner" id="m424792__node__n15" data-role="step"><rect x="524.2" y="258" width="35.6" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="542" y="268" class="m-label t-label label-text" text-anchor="middle">24</text></g><g class="m-node shape inner" id="m424792__node__n16" data-role="step"><rect x="336.85" y="280" width="27.8" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="350.75" y="290" class="m-label t-label label-text" text-anchor="middle">8</text></g><g class="m-node shape inner" id="m424792__node__n17" data-role="step"><rect x="524.2" y="280" width="35.6" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="542" y="290" class="m-label t-label label-text" text-anchor="middle">23</text></g><g class="m-node shape inner" id="m424792__node__n18" data-role="step"><rect x="336.85" y="302" width="27.8" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="350.75" y="312" class="m-label t-label label-text" text-anchor="middle">9</text></g><g class="m-node shape inner" id="m424792__node__n19" data-role="step"><rect x="524.2" y="302" width="35.6" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="542" y="312" class="m-label t-label label-text" text-anchor="middle">22</text></g><g class="m-node shape inner" id="m424792__node__n20" data-role="step"><rect x="337.2" y="324" width="35.6" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="355" y="334" class="m-label t-label label-text" text-anchor="middle">10</text></g><g class="m-node shape inner" id="m424792__node__n21" data-role="step"><rect x="524.2" y="324" width="35.6" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="542" y="334" class="m-label t-label label-text" text-anchor="middle">21</text></g><g class="m-node shape inner" id="m424792__node__n22" data-role="step"><rect x="337.2" y="346" width="35.6" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="355" y="356" class="m-label t-label label-text" text-anchor="middle">11</text></g><g class="m-node shape inner" id="m424792__node__n23" data-role="step"><rect x="524.2" y="346" width="35.6" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="542" y="356" class="m-label t-label label-text" text-anchor="middle">20</text></g><g class="m-node shape inner" id="m424792__node__n24" data-role="step"><rect x="337.2" y="368" width="35.6" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="355" y="378" class="m-label t-label label-text" text-anchor="middle">12</text></g><g class="m-node shape inner" id="m424792__node__n25" data-role="step"><rect x="524.2" y="368" width="35.6" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="542" y="378" class="m-label t-label label-text" text-anchor="middle">19</text></g><g class="m-node shape inner" id="m424792__node__n26" data-role="step"><rect x="337.2" y="390" width="35.6" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="355" y="400" class="m-label t-label label-text" text-anchor="middle">13</text></g><g class="m-node shape inner" id="m424792__node__n27" data-role="step"><rect x="524.2" y="390" width="35.6" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="542" y="400" class="m-label t-label label-text" text-anchor="middle">18</text></g><g class="m-node shape inner" id="m424792__node__n28" data-role="step"><rect x="337.2" y="412" width="35.6" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="355" y="422" class="m-label t-label label-text" text-anchor="middle">14</text></g><g class="m-node shape inner" id="m424792__node__n29" data-role="step"><rect x="524.2" y="412" width="35.6" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="542" y="422" class="m-label t-label label-text" text-anchor="middle">17</text></g><g class="m-node shape inner" id="m424792__node__n30" data-role="step"><rect x="337.2" y="434" width="35.6" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="355" y="444" class="m-label t-label label-text" text-anchor="middle">15</text></g><g class="m-node shape inner" id="m424792__node__n31" data-role="step"><rect x="524.2" y="434" width="35.6" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="542" y="444" class="m-label t-label label-text" text-anchor="middle">16</text></g><g class="m-node shape inner" id="m424792__node__n32" data-role="step"><rect x="348.5" y="478" width="47" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="372" y="488" class="m-label t-label label-text" text-anchor="middle">EN</text></g><g class="m-node shape inner" id="m424792__node__n33" data-role="step"><rect x="425" y="478" width="55.5" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="452.75" y="488" class="m-label t-label label-text" text-anchor="middle">USB</text></g><g class="m-node shape inner" id="m424792__node__n34" data-role="step"><rect x="510" y="478" width="64" height="20" rx="3" ry="3" class="m-shape rect-pill"/><text x="542" y="488" class="m-label t-label label-text" text-anchor="middle">BOOT</text></g><g class="m-edge" id="m424792__edge__pt__n2__0" data-role="connector"><line x1="236" y1="136" x2="268.65" y2="136" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__a3__n3__0" data-role="connector"><line x1="652.5" y1="136" x2="619.85" y2="136" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__a4__n4__0" data-role="connector"><line x1="236" y1="158" x2="268.65" y2="158" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__a8__n5__0" data-role="connector"><line x1="652.5" y1="158" x2="619.85" y2="158" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__a9__n6__0" data-role="connector"><line x1="236" y1="180" x2="268.65" y2="180" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__a13__n7__0" data-role="connector"><line x1="652.5" y1="180" x2="619.85" y2="180" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__a15__n8__0" data-role="connector"><line x1="236" y1="202" x2="268.65" y2="202" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__a18__n9__0" data-role="connector"><line x1="652.5" y1="202" x2="619.85" y2="202" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__a20__n10__0" data-role="connector"><line x1="236" y1="224" x2="268.65" y2="224" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__a23__n11__0" data-role="connector"><line x1="652.5" y1="224" x2="619.85" y2="224" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__pt__n12__0" data-role="connector"><line x1="236" y1="246" x2="268.65" y2="246" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__a27__n13__0" data-role="connector"><line x1="652.5" y1="246" x2="619.85" y2="246" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__pt__n14__0" data-role="connector"><line x1="236" y1="268" x2="268.65" y2="268" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__a31__n15__0" data-role="connector"><line x1="652.5" y1="268" x2="619.85" y2="268" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__pt__n16__0" data-role="connector"><line x1="236" y1="290" x2="268.65" y2="290" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__a35__n17__0" data-role="connector"><line x1="652.5" y1="290" x2="619.85" y2="290" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__pt__n18__0" data-role="connector"><line x1="236" y1="312" x2="268.65" y2="312" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__a40__n19__0" data-role="connector"><line x1="652.5" y1="312" x2="619.85" y2="312" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__pt__n20__0" data-role="connector"><line x1="236" y1="334" x2="268.65" y2="334" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__a44__n21__0" data-role="connector"><line x1="652.5" y1="334" x2="619.85" y2="334" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__pt__n22__0" data-role="connector"><line x1="236" y1="356" x2="268.65" y2="356" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__a48__n23__0" data-role="connector"><line x1="652.5" y1="356" x2="619.85" y2="356" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__pt__n24__0" data-role="connector"><line x1="236" y1="378" x2="268.65" y2="378" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__a53__n25__0" data-role="connector"><line x1="652.5" y1="378" x2="619.85" y2="378" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__pt__n26__0" data-role="connector"><line x1="236" y1="400" x2="268.65" y2="400" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__a58__n27__0" data-role="connector"><line x1="652.5" y1="400" x2="619.85" y2="400" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__a59__n28__0" data-role="connector"><line x1="236" y1="422" x2="268.65" y2="422" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__a62__n29__0" data-role="connector"><line x1="652.5" y1="422" x2="619.85" y2="422" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__pt__n30__0" data-role="connector"><line x1="236" y1="444" x2="268.65" y2="444" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-edge" id="m424792__edge__a66__n31__0" data-role="connector"><line x1="652.5" y1="444" x2="619.85" y2="444" class="m-path arrow-line" marker-end="url(#m424792__mk-arrow)"/></g><g class="m-node m-note" id="m424792__note__a0" data-role="annotation"><text x="15" y="136" class="m-label t-label annotation-text" text-anchor="start">Chip Reset (Active LOW)</text></g><g class="m-node m-note" id="m424792__note__a1" data-role="annotation"><text x="287" y="136" class="m-label t-label annotation-text" text-anchor="start">EN</text></g><g class="m-node m-note" id="m424792__note__a2" data-role="annotation"><text x="567.5" y="136" class="m-label t-label annotation-text" text-anchor="start">D23</text></g><g class="m-node m-note" id="m424792__note__a3" data-role="annotation"><text x="661" y="136" class="m-label t-label annotation-text" text-anchor="start">GPIO 23 (VSPI MOSI)</text></g><g class="m-node m-note" id="m424792__note__a4" data-role="annotation"><text x="49" y="158" class="m-label t-label annotation-text" text-anchor="start">ADC1_CH0 / Input Only</text></g><g class="m-node m-note" id="m424792__note__a5" data-role="annotation"><text x="287" y="158" class="m-label t-label annotation-text" text-anchor="start">VP</text></g><g class="m-node m-note" id="m424792__note__a6" data-role="annotation"><text x="380.5" y="158" class="m-label t-label annotation-text" text-anchor="start">(GPIO 36)</text></g><g class="m-node m-note" id="m424792__note__a7" data-role="annotation"><text x="567.5" y="158" class="m-label t-label annotation-text" text-anchor="start">D22</text></g><g class="m-node m-note" id="m424792__note__a8" data-role="annotation"><text x="661" y="158" class="m-label t-label annotation-text" text-anchor="start">GPIO 22 (Default I2C SCL)</text></g><g class="m-node m-note" id="m424792__note__a9" data-role="annotation"><text x="49" y="180" class="m-label t-label annotation-text" text-anchor="start">ADC1_CH3 / Input Only</text></g><g class="m-node m-note" id="m424792__note__a10" data-role="annotation"><text x="287" y="180" class="m-label t-label annotation-text" text-anchor="start">VN</text></g><g class="m-node m-note" id="m424792__note__a11" data-role="annotation"><text x="380.5" y="180" class="m-label t-label annotation-text" text-anchor="start">(GPIO 39)</text></g><g class="m-node m-note" id="m424792__note__a12" data-role="annotation"><text x="567.5" y="180" class="m-label t-label annotation-text" text-anchor="start">TX0</text></g><g class="m-node m-note" id="m424792__note__a13" data-role="annotation"><text x="661" y="180" class="m-label t-label annotation-text" text-anchor="start">GPIO 1</text></g><g class="m-node m-note" id="m424792__note__a14" data-role="annotation"><text x="729" y="180" class="m-label t-label annotation-text" text-anchor="start">(UART0 TX / USB Debug)</text></g><g class="m-node m-note" id="m424792__note__a15" data-role="annotation"><text x="49" y="202" class="m-label t-label annotation-text" text-anchor="start">ADC1_CH6 / Input Only</text></g><g class="m-node m-note" id="m424792__note__a16" data-role="annotation"><text x="287" y="202" class="m-label t-label annotation-text" text-anchor="start">D34</text></g><g class="m-node m-note" id="m424792__note__a17" data-role="annotation"><text x="567.5" y="202" class="m-label t-label annotation-text" text-anchor="start">RX0</text></g><g class="m-node m-note" id="m424792__note__a18" data-role="annotation"><text x="661" y="202" class="m-label t-label annotation-text" text-anchor="start">GPIO 3</text></g><g class="m-node m-note" id="m424792__note__a19" data-role="annotation"><text x="729" y="202" class="m-label t-label annotation-text" text-anchor="start">(UART0 RX / USB Debug)</text></g><g class="m-node m-note" id="m424792__note__a20" data-role="annotation"><text x="49" y="224" class="m-label t-label annotation-text" text-anchor="start">ADC1_CH7 / Input Only</text></g><g class="m-node m-note" id="m424792__note__a21" data-role="annotation"><text x="287" y="224" class="m-label t-label annotation-text" text-anchor="start">D35</text></g><g class="m-node m-note" id="m424792__note__a22" data-role="annotation"><text x="567.5" y="224" class="m-label t-label annotation-text" text-anchor="start">D21</text></g><g class="m-node m-note" id="m424792__note__a23" data-role="annotation"><text x="661" y="224" class="m-label t-label annotation-text" text-anchor="start">GPIO 21 (Default I2C SDA)</text></g><g class="m-node m-note" id="m424792__note__a24" data-role="annotation"><text x="15" y="246" class="m-label t-label annotation-text" text-anchor="start">ADC1_CH4 / Touch9 / RTC</text></g><g class="m-node m-note" id="m424792__note__a25" data-role="annotation"><text x="287" y="246" class="m-label t-label annotation-text" text-anchor="start">D32</text></g><g class="m-node m-note" id="m424792__note__a26" data-role="annotation"><text x="567.5" y="246" class="m-label t-label annotation-text" text-anchor="start">D19</text></g><g class="m-node m-note" id="m424792__note__a27" data-role="annotation"><text x="661" y="246" class="m-label t-label annotation-text" text-anchor="start">GPIO 19 (VSPI MISO)</text></g><g class="m-node m-note" id="m424792__note__a28" data-role="annotation"><text x="15" y="268" class="m-label t-label annotation-text" text-anchor="start">ADC1_CH5 / Touch8 / RTC</text></g><g class="m-node m-note" id="m424792__note__a29" data-role="annotation"><text x="287" y="268" class="m-label t-label annotation-text" text-anchor="start">D33</text></g><g class="m-node m-note" id="m424792__note__a30" data-role="annotation"><text x="567.5" y="268" class="m-label t-label annotation-text" text-anchor="start">D18</text></g><g class="m-node m-note" id="m424792__note__a31" data-role="annotation"><text x="661" y="268" class="m-label t-label annotation-text" text-anchor="start">GPIO 18 (VSPI SCLK)</text></g><g class="m-node m-note" id="m424792__note__a32" data-role="annotation"><text x="15" y="290" class="m-label t-label annotation-text" text-anchor="start">DAC1 / ADC2_CH8 / RTC</text></g><g class="m-node m-note" id="m424792__note__a33" data-role="annotation"><text x="287" y="290" class="m-label t-label annotation-text" text-anchor="start">D25</text></g><g class="m-node m-note" id="m424792__note__a34" data-role="annotation"><text x="567.5" y="290" class="m-label t-label annotation-text" text-anchor="start">D5</text></g><g class="m-node m-note" id="m424792__note__a35" data-role="annotation"><text x="661" y="290" class="m-label t-label annotation-text" text-anchor="start">GPIO 5</text></g><g class="m-node m-note" id="m424792__note__a36" data-role="annotation"><text x="729" y="290" class="m-label t-label annotation-text" text-anchor="start">(VSPI CS / Strapping)</text></g><g class="m-node m-note" id="m424792__note__a37" data-role="annotation"><text x="15" y="312" class="m-label t-label annotation-text" text-anchor="start">DAC2 / ADC2_CH9 / RTC</text></g><g class="m-node m-note" id="m424792__note__a38" data-role="annotation"><text x="287" y="312" class="m-label t-label annotation-text" text-anchor="start">D26</text></g><g class="m-node m-note" id="m424792__note__a39" data-role="annotation"><text x="567.5" y="312" class="m-label t-label annotation-text" text-anchor="start">TX2</text></g><g class="m-node m-note" id="m424792__note__a40" data-role="annotation"><text x="661" y="312" class="m-label t-label annotation-text" text-anchor="start">GPIO 17 (UART2 TX - Free)</text></g><g class="m-node m-note" id="m424792__note__a41" data-role="annotation"><text x="15" y="334" class="m-label t-label annotation-text" text-anchor="start">ADC2_CH7 / Touch7 / RTC</text></g><g class="m-node m-note" id="m424792__note__a42" data-role="annotation"><text x="287" y="334" class="m-label t-label annotation-text" text-anchor="start">D27</text></g><g class="m-node m-note" id="m424792__note__a43" data-role="annotation"><text x="567.5" y="334" class="m-label t-label annotation-text" text-anchor="start">RX2</text></g><g class="m-node m-note" id="m424792__note__a44" data-role="annotation"><text x="661" y="334" class="m-label t-label annotation-text" text-anchor="start">GPIO 16 (UART2 RX - Free)</text></g><g class="m-node m-note" id="m424792__note__a45" data-role="annotation"><text x="15" y="356" class="m-label t-label annotation-text" text-anchor="start">HSPI SCLK / ADC2_CH6</text></g><g class="m-node m-note" id="m424792__note__a46" data-role="annotation"><text x="287" y="356" class="m-label t-label annotation-text" text-anchor="start">D14</text></g><g class="m-node m-note" id="m424792__note__a47" data-role="annotation"><text x="567.5" y="356" class="m-label t-label annotation-text" text-anchor="start">D4</text></g><g class="m-node m-note" id="m424792__note__a48" data-role="annotation"><text x="661" y="356" class="m-label t-label annotation-text" text-anchor="start">GPIO 4</text></g><g class="m-node m-note" id="m424792__note__a49" data-role="annotation"><text x="729" y="356" class="m-label t-label annotation-text" text-anchor="start">(ADC2_CH0 / Touch0 / RTC)</text></g><g class="m-node m-note" id="m424792__note__a50" data-role="annotation"><text x="15" y="378" class="m-label t-label annotation-text" text-anchor="start">HSPI MISO / Strapping ⚠️</text></g><g class="m-node m-note" id="m424792__note__a51" data-role="annotation"><text x="287" y="378" class="m-label t-label annotation-text" text-anchor="start">D12</text></g><g class="m-node m-note" id="m424792__note__a52" data-role="annotation"><text x="567.5" y="378" class="m-label t-label annotation-text" text-anchor="start">D2</text></g><g class="m-node m-note" id="m424792__note__a53" data-role="annotation"><text x="661" y="378" class="m-label t-label annotation-text" text-anchor="start">GPIO 2</text></g><g class="m-node m-note" id="m424792__note__a54" data-role="annotation"><text x="729" y="378" class="m-label t-label annotation-text" text-anchor="start">(Onboard Blue LED / Boot)</text></g><g class="m-node m-note" id="m424792__note__a55" data-role="annotation"><text x="15" y="400" class="m-label t-label annotation-text" text-anchor="start">HSPI MOSI / ADC2_CH4</text></g><g class="m-node m-note" id="m424792__note__a56" data-role="annotation"><text x="287" y="400" class="m-label t-label annotation-text" text-anchor="start">D13</text></g><g class="m-node m-note" id="m424792__note__a57" data-role="annotation"><text x="567.5" y="400" class="m-label t-label annotation-text" text-anchor="start">D15</text></g><g class="m-node m-note" id="m424792__note__a58" data-role="annotation"><text x="661" y="400" class="m-label t-label annotation-text" text-anchor="start">GPIO 15 (HSPI CS / Strapping)</text></g><g class="m-node m-note" id="m424792__note__a59" data-role="annotation"><text x="176.5" y="422" class="m-label t-label annotation-text" text-anchor="start">Ground</text></g><g class="m-node m-note" id="m424792__note__a60" data-role="annotation"><text x="287" y="422" class="m-label t-label annotation-text" text-anchor="start">GND</text></g><g class="m-node m-note" id="m424792__note__a61" data-role="annotation"><text x="567.5" y="422" class="m-label t-label annotation-text" text-anchor="start">GND</text></g><g class="m-node m-note" id="m424792__note__a62" data-role="annotation"><text x="661" y="422" class="m-label t-label annotation-text" text-anchor="start">Ground</text></g><g class="m-node m-note" id="m424792__note__a63" data-role="annotation"><text x="15" y="444" class="m-label t-label annotation-text" text-anchor="start">5V Input / USB 5V Output</text></g><g class="m-node m-note" id="m424792__note__a64" data-role="annotation"><text x="287" y="444" class="m-label t-label annotation-text" text-anchor="start">VIN</text></g><g class="m-node m-note" id="m424792__note__a65" data-role="annotation"><text x="567.5" y="444" class="m-label t-label annotation-text" text-anchor="start">3V3</text></g><g class="m-node m-note" id="m424792__note__a66" data-role="annotation"><text x="661" y="444" class="m-label t-label annotation-text" text-anchor="start">3.3V Regulated Power Output</text></g></g></svg>)
+FLOWCHART
+flowchart TB
+    subgraph SOC["ESP32 / ESP32-S3 System-on-Chip (3.3V Logic)"]
+        direction TB
+        subgraph CORES["Dual-Core 32-Bit Processor (Up to 240 MHz)"]
+            C0["Core 0 (PRO_CPU)<br/>Wi-Fi & Bluetooth Stacks"]
+            C1["Core 1 (APP_CPU)<br/>User App & AI Vector SIMD (S3)"]
+            ULP["ULP Co-Processor<br/>Deep Sleep Sensor Monitor"]
+        end
 
+        subgraph MEM["Memory Subsystem"]
+            ROM["Internal ROM<br/>Bootloader"]
+            SRAM["Internal SRAM<br/>520 KB / 512 KB"]
+            FLASH["External SPI Flash & Octal PSRAM<br/>(GPIO 6-11 on ESP32 | GPIO 26-37 on S3)"]
+        end
+
+        subgraph PERIPH["Hardware Peripherals"]
+            ADC["12-Bit SAR ADC<br/>ADC1 (Wi-Fi Safe) & ADC2"]
+            COMM["GPIO Matrix Buses<br/>I2C / SPI / UART / I2S / PWM"]
+            USB["Native USB OTG (S3 Only)<br/>GPIO 19 (D-) & GPIO 20 (D+)"]
+        end
+    end
+
+    PWR["5V USB / VIN Input"] --> REG["3.3V Voltage Regulator (AMS1117 / LDO)"]
+    REG --> SOC
+Kodu dikkatli kullanın.
 
 📋 Guide Overview
 
-1. Architecture & Core Specifications
+1. ESP32 vs ESP32-S3 Hardware Comparison
 2. Board Components & Buttons
 3. Power Supply & Voltage Regulation
-4. Complete GPIO Pinout Breakdown
-5. Communication Protocols (I2C, SPI, UART)
-6. Pin Selection Cheat Sheet
+4. Classic ESP32 (WROOM-32) Pinout & Rules
+5. ESP32-S3 (WROOM-1 / N16R8) Pinout & Rules
+6. Communication Protocols (I2C, SPI, UART)
+7. Master Pin Selection Cheat Sheet
 
-1. Architecture & Core Specifications
+1. ESP32 vs ESP32-S3 Hardware Comparison
 
-The ESP32 (specifically the popular ESP32-WROOM-32 module found on most development boards) is a full System-on-Chip (SoC) engineered for high-speed processing and wireless applications.
-• CPU Cores: Dual-Core 32-bit Tensilica Xtensa LX6 microprocessor (80 MHz up to 240 MHz).
-	• Core 0 (PRO_CPU): Dedicated to handling wireless tasks (Wi-Fi and Bluetooth protocol stacks).
-	• Core 1 (APP_CPU): Runs main user applications, sensor polling, and peripheral logic.
-• Ultra-Low-Power (ULP) Co-processor: Secondary low-power processor that remains active during Deep Sleep, capable of reading ADC values and GPIOs while consuming microamps (µA).
-• Memory Architecture:
-	• 448 KB ROM: Stores core bootloaders and low-level system functions.
-	• 520 KB SRAM: Divided into data and instruction memory for runtime variables and execution.
-	• 4 MB External SPI Flash: Stores compiled firmware, file systems, and persistent storage (variants exist with 8 MB or 16 MB).
-• Wireless Capabilities:
-	• Wi-Fi: 802.11 b/g/n (2.4 GHz band only; 5 GHz is not supported) with Station (STA), Access Point (AP), and Wi-Fi Direct modes.
-	• Bluetooth: Dual-mode Bluetooth v4.2 supporting Classic Bluetooth and Bluetooth Low Energy (BLE).
+
+Feature	Classic ESP32 (WROOM-32)	ESP32-S3 (WROOM-1)
+CPU Architecture
+	Dual-Core Xtensa LX6 (240 MHz)	Dual-Core Xtensa LX7 (240 MHz) + AI Vector SIMD
+Internal SRAM
+	520 KB	512 KB
+External PSRAM
+	Usually none on standard DevKits	Up to 8 MB / 16 MB Octal PSRAM (N8R8 / N16R8)
+Bluetooth
+	Bluetooth v4.2 (Classic + BLE)	Bluetooth 5.0 (BLE only — no Classic BT audio)
+Native USB OTG
+	❌ No (requires CP2102 / CH340 chip)	✅ Yes (GPIO 19 D-, GPIO 20 D+ built-in USB)
+True DAC Output
+	✅ Yes (GPIO 25, GPIO 26)	❌ No (must use PWM or external DAC)
+GPIO Count
+	34 physical GPIOs (4 input-only)	45 programmable GPIOs (all bidirectional)
+Logic Voltage
+	3.3V strictly	3.3V strictly
+
+1. ESP32 vs ESP32-S3 Hardware ComparisonE-Tablolar'a aktar
 [!CAUTION]
-3.3V Logic Level Only: Every GPIO pin on the ESP32 operates strictly at 3.3V. The pins are NOT 5V tolerant—applying 5V directly to any GPIO pin will permanently damage the chip.
+3.3V Logic Level Only: Every GPIO pin on both the ESP32 and ESP32-S3 operates strictly at 3.3V. The pins are NOT 5V tolerant—applying 5V directly to any GPIO pin will permanently destroy the chip.
 
 2. Board Components & Buttons
 
-A standard ESP32 DevKit (30-pin or 38-pin) integrates essential support hardware alongside the metal-shielded module:
 
 Component	Function	Technical Details
-USB-to-UART Bridge
-	Serial Communication	Converts USB data to TX/RX serial signals (CP2102 or CH340).
+USB Interface
+	Serial & Flashing	Classic ESP32 uses CP2102/CH340. ESP32-S3 DevKits often feature two USB-C ports (UART bridge + native USB OTG).
 Voltage Regulator
-	Power Step-Down	AMS1117-3.3 drops 5V input down to a regulated 3.3V rail.
-EN Button
-	Hardware Reset	Pulls EN pin LOW to immediately reboot the chip.
+	Power Step-Down	AMS1117-3.3 (or LDO) drops 5V input down to a regulated 3.3V rail.
+EN / RST Button
+	Hardware Reset	Pulls EN pin LOW to immediately reboot the microcontroller.
 BOOT Button
-	Flashing Mode	Wired to GPIO 0. Hold while pressing EN to enter serial bootloader mode.
-Power LED (Red)
-	Power Indicator	Lights up whenever the 3.3V rail is active.
-Status LED (Blue)
-	User Indicator	Internally connected to GPIO 2 on most DevKit boards.
+	Flashing Mode	Wired to GPIO 0. Hold while pressing EN/RST to enter serial bootloader mode.
+Onboard LED / RGB
+	Status Indicator	Classic ESP32 has a blue LED on GPIO 2. ESP32-S3 DevKits feature an addressable WS2812 RGB LED on GPIO 48 (or GPIO 38).
 
 2. Board Components & ButtonsE-Tablolar'a aktar
 
@@ -54,7 +83,7 @@ Status LED (Blue)
 
 • USB Port (5V): Safest power input; routes current through a protection diode and the onboard 3.3V regulator.
 • VIN / 5V Pin:
-	• As Input: Accepts regulated 5V (or 7V–12V external supply, though 5V is recommended to avoid regulator overheating).
+	• As Input: Accepts regulated 5V (recommended to prevent regulator overheating).
 	• As Output: Outputs ~4.7V–5V when powered via USB.
 • 3V3 Pin:
 	• As Output: Delivers regulated 3.3V to external sensors (keep total draw under 500 mA).
@@ -63,7 +92,7 @@ Status LED (Blue)
 [!WARNING]
 Wi-Fi Current Spikes (Brownout Risk): Activating the Wi-Fi radio causes sudden current spikes of 250 mA – 500 mA. Thin USB cables or weak power sources cause voltage drops, triggering the internal Brownout Detector and forcing random reboots.
 
-4. Complete GPIO Pinout Breakdown
+4. Classic ESP32 (WROOM-32) Pinout & Rules
 
 
 🔒 Input-Only Pins
@@ -74,7 +103,7 @@ Wi-Fi Current Spikes (Brownout Risk): Activating the Wi-Fi radio causes sudden c
 ⚙️ Strapping (Boot) Pins
 
 • Pins: GPIO 0, GPIO 2, GPIO 5, GPIO 12, GPIO 15
-• Rules: Read during the first milliseconds of startup to set boot and flash voltage modes:
+• Rules:
 	• GPIO 0: Must be HIGH for normal boot; pulling LOW enters firmware flashing mode.
 	• GPIO 2: Must be LOW or floating during flashing (wired to onboard blue LED).
 	• GPIO 5: Controls SDIO slave timing; outputs brief PWM at boot.
@@ -86,56 +115,68 @@ Wi-Fi Current Spikes (Brownout Risk): Activating the Wi-Fi radio causes sudden c
 • Pins: GPIO 6, GPIO 7, GPIO 8, GPIO 9, GPIO 10, GPIO 11
 • Rules: Wired internally to the integrated SPI Flash chip. Connecting anything to these pins will crash the system or corrupt firmware.
 
-📊 ADC (Analog-to-Digital Converter) Pins
+📊 ADC, DAC & Touch Pins (Classic ESP32)
 
-Two 12-bit SAR ADC blocks (0 to 4095 reading 0V to 3.3V):
 • ADC1 (Safe with Wi-Fi): GPIO 32, GPIO 33, GPIO 34, GPIO 35, GPIO 36, GPIO 39 (plus GPIO 37, GPIO 38 if exposed).
-• ADC2 (Disabled during Wi-Fi): GPIO 0, GPIO 2, GPIO 4, GPIO 12, GPIO 13, GPIO 14, GPIO 15, GPIO 25, GPIO 26, GPIO 27.
+• ADC2 (Disabled during Wi-Fi): GPIO 0, GPIO 2, GPIO 4, GPIO 12–15, GPIO 25–27.
+• True 8-Bit DAC: GPIO 25 (DAC1), GPIO 26 (DAC2).
+• Capacitive Touch (T0–T9): GPIO 4, GPIO 0, GPIO 2, GPIO 15, GPIO 13, GPIO 12, GPIO 14, GPIO 27, GPIO 33, GPIO 32.
+
+5. ESP32-S3 (WROOM-1 / N16R8) Pinout & Rules
+
+The ESP32-S3 has no input-only pins (all exposed GPIOs support both input and output), but introduces strict rules for Octal PSRAM and Native USB:
+
+🚫 SPI Flash & Octal PSRAM Pins (Do Not Use)
+
+• Internal SPI Flash Pins: GPIO 26, GPIO 27, GPIO 28, GPIO 29, GPIO 30, GPIO 31, GPIO 32 — Never use these pins.
+• Octal PSRAM Pins (N8R8 / N16R8 Boards): GPIO 33, GPIO 34, GPIO 35, GPIO 36, GPIO 37
+	• Rule: On boards equipped with 8 MB Octal PSRAM (such as ESP32-S3-WROOM-1-N16R8), GPIO 35, GPIO 36, and GPIO 37 are physically occupied by the PSRAM data bus. Do not connect external hardware to GPIO 35–37 on R8 models.
+
+🔌 Native USB OTG Pins
+
+• Pins: GPIO 19 (USB_D-), GPIO 20 (USB_D+)
+• Rule: Dedicated to the built-in USB transceiver. Avoid wiring external sensors here if you use the native USB port for programming, serial output, or USB HID emulation.
+
+⚙️ Strapping (Boot) Pins (ESP32-S3)
+
+• Pins: GPIO 0, GPIO 3, GPIO 45, GPIO 46
+• Rules:
+	• GPIO 0: Boot mode select (HIGH = normal boot, LOW = USB/UART download mode).
+	• GPIO 3: JTAG signal source selection.
+	• GPIO 45: Selects VDD_SPI flash voltage (LOW = 3.3V, HIGH = 1.8V). Never pull GPIO 45 HIGH at startup.
+	• GPIO 46: Input-only strapping pin during boot; controls ROM serial boot log printing.
+
+📊 ADC & Touch Pins (ESP32-S3)
+
+• ADC1 (Safe with Wi-Fi — 10 Channels): GPIO 1 through GPIO 10.
+• ADC2 (Disabled during Wi-Fi — 10 Channels): GPIO 11 through GPIO 20.
+• Capacitive Touch (T1–T14): GPIO 1 through GPIO 14.
+• No Internal DAC: Unlike the classic ESP32, the ESP32-S3 has no internal DAC pins (use PWM or external I2S DAC).
 [!IMPORTANT]
-Because the Wi-Fi driver monopolizes the ADC2 hardware block, always use ADC1 pins (GPIO 32–39) for analog sensors whenever Wi-Fi is enabled.
+On both chips, the Wi-Fi driver monopolizes ADC2. Always use ADC1 pins (GPIO 32–39 on Classic ESP32; GPIO 1–10 on ESP32-S3) for analog sensors whenever Wi-Fi is enabled.
 
-🎛️ DAC, Touch, PWM & RTC Pins
-
-• True 8-Bit DAC (Analog Voltage Output 0V–3.3V): GPIO 25 (DAC1), GPIO 26 (DAC2)
-• Capacitive Touch Sensors (T0–T9): GPIO 4, GPIO 0, GPIO 2, GPIO 15, GPIO 13, GPIO 12, GPIO 14, GPIO 27, GPIO 33, GPIO 32
-• PWM (LEDC): 16 independent channels available on any output-capable GPIO (excludes GPIO 34–39 and GPIO 6–11).
-• RTC GPIOs (Deep Sleep Wake-Up): GPIO 0, GPIO 2, GPIO 4, GPIO 12–15, GPIO 25–27, GPIO 32–39
-
-5. Communication Protocols (I2C, SPI, UART)
+6. Communication Protocols (I2C, SPI, UART)
 
 
-I2C (Default Hardware Bus)
+Classic ESP32 Default Buses
 
-• SDA (Data): GPIO 21
-• SCL (Clock): GPIO 22
+• I2C: GPIO 21 (SDA), GPIO 22 (SCL)
+• VSPI (Primary SPI): GPIO 23 (MOSI), GPIO 19 (MISO), GPIO 18 (SCLK), GPIO 5 (CS)
+• HSPI (Secondary SPI): GPIO 13 (MOSI), GPIO 12 (MISO), GPIO 14 (SCLK), GPIO 15 (CS)
+• UART0 (USB): GPIO 1 (TX0), GPIO 3 (RX0)
+• UART2 (Free): GPIO 17 (TX2), GPIO 16 (RX2)
 
-SPI (Default Hardware Buses)
+ESP32-S3 Default Buses
 
+(Note: The S3 GPIO Matrix allows remapping peripherals to almost any safe GPIO, but common DevKit defaults are:)
+• I2C: GPIO 8 (SDA), GPIO 9 (SCL)
+• SPI (FSPI / SPI2): GPIO 11 (MOSI), GPIO 13 (MISO), GPIO 12 (SCLK), GPIO 10 (CS)
+• UART0 (UART USB Bridge): GPIO 43 (TX0), GPIO 44 (RX0)
 
-Signal	VSPI (Primary Default)	HSPI (Secondary)
-MOSI
-	GPIO 23	GPIO 13
-MISO
-	GPIO 19	GPIO 12
-SCLK
-	GPIO 18	GPIO 14
-CS / SS
-	GPIO 5	GPIO 15
+7. Master Pin Selection Cheat Sheet
 
-SPI (Default Hardware Buses)E-Tablolar'a aktar
-
-UART (Hardware Serial)
-
-• UART0 (GPIO 1 TX0, GPIO 3 RX0): Wired to USB bridge for flashing and serial monitor debugging.
-• UART1 (GPIO 10 TX1, GPIO 9 RX1): Reserved for SPI Flash by default; must be remapped in software before use.
-• UART2 (GPIO 17 TX2, GPIO 16 RX2): Free hardware serial port ready for GPS, GSM, or external modules.
-
-6. Pin Selection Cheat Sheet
-
-
+text
+=== CLASSIC ESP32 (WROOM-32) ===
 ✅ SAFE ALL-PURPOSE (IN/OUT) : GPIO 16, 17, 18, 19, 21, 22, 23, 25, 26, 27, 32, 33
-📥 BEST FOR INPUTS / BUTTONS : GPIO 34, 35, 36, 39  (Requires external pull-up/down)
-📡 BEST FOR ANALOG + WI-FI   : GPIO 32, 33, 34, 35, 36, 39  (ADC1 block)
-⚠️ USE WITH CAUTION (BOOT)   : GPIO 0, 1, 2, 3, 5, 12, 13, 14, 15
-❌ NEVER USE (INTERNAL FLASH): GPIO 6, 7, 8, 9, 10, 11
+📥 INPUT ONLY (NO PULL-UP)   : GPIO 34, 35, 36, 39  (Requires external 10kΩ resistor)
 Kodu dikkatli kullanın.
