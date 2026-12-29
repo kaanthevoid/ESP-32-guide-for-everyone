@@ -104,9 +104,9 @@ Option 1: Arduino IDE Setup
 1. Install Arduino IDE: Download and install the latest version of Arduino IDE 2.x from the official Arduino website.
 2. Add Board Manager URL:
 	• Open File > Preferences (Arduino IDE > Settings on macOS).
-	• Paste the following link into the Additional Boards Manager URLs field:text
+	• Paste the following link into the Additional Boards Manager URLs field:
 https://espressif.github.io/arduino-esp32/package_esp32_index.json
-Kodu dikkatli kullanın.
+
 3. Install the ESP32 Core:
 	• Open Tools > Board > Boards Manager.
 	• Search for esp32 by Espressif Systems and click Install.
